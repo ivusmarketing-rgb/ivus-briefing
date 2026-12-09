@@ -12,15 +12,16 @@ window.BRIEFING = {
   ],
   warn: "Nunca envie senhas por aqui. Os acessos são combinados à parte, com segurança.",
   secSub: "Preencha o que souber. Se não se aplicar, escreva “não se aplica”.",
+  identSub: "Seus dados de contato a gente já tem. Só confirme a empresa.",
   ident: [
     { id: "empresa", label: "Empresa / marca", req: 1, ac: "organization" },
-    { id: "responsavel", label: "Quem está respondendo", req: 1, ac: "name" },
-    { id: "whatsapp", label: "WhatsApp para contato", type: "tel", req: 1, ac: "tel", ph: "(31) 90000-0000" },
-    { id: "email", label: "E-mail", type: "email", ac: "email" }
+    { id: "responsavel", label: "Quem está respondendo", hidden: 1 },
+    { id: "whatsapp", label: "WhatsApp para contato", hidden: 1 },
+    { id: "email", label: "E-mail", hidden: 1 }
   ],
   sections: [
     { title: "Sobre a empresa", q: [
-      { n: 1, t: "Nome da marca, segmento e cidade/região de atuação.", h: "Identificação básica." },
+      { n: 1, t: "Qual é o segmento da empresa e em que cidade ou região ela atua?", h: "Só o essencial, o nome da empresa você já informou acima." },
       { n: 2, t: "Qual é a história da empresa e o que ela faz hoje?", h: "Conte brevemente a trajetória e a atividade principal." },
       { n: 3, t: "Quais são os produtos ou serviços oferecidos? Quais são prioridade?", h: "Liste as principais ofertas e destaque as mais importantes." },
       { n: 4, t: "Quem é o cliente ideal e o que leva esse público até vocês?", h: "Perfil, localização, necessidades e desejos." },

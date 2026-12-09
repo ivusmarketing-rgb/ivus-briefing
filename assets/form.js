@@ -17,6 +17,7 @@
   // identificação
   h += '<section class="sec" data-sec="0"><div class="sec-h"><h2>Identificação</h2></div><div class="sec-sub">' + esc(B.identSub || 'Para a gente saber de quem é este briefing.') + '</div><div class="card"><div class="pair">';
   B.ident.forEach(function (f) {
+    if (f.hidden) { h += '<input type="hidden" id="' + f.id + '" name="' + f.id + '" data-label="' + esc(f.label) + '">'; return; }
     h += '<div><label class="lbl" for="' + f.id + '">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</label><input type="' + (f.type || "text") + '" id="' + f.id + '" name="' + f.id + '" data-label="' + esc(f.label) + '"' + (f.req ? ' data-req="1"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + ' autocomplete="' + (f.ac || "off") + '"></div>';
   });
   h += '</div><div class="err">Preencha os campos com asterisco.</div></div></section>';

@@ -17,8 +17,7 @@
   // identificação
   h += '<section class="sec" data-sec="0"><div class="sec-h"><h2>Identificação</h2></div><div class="sec-sub">' + esc(B.identSub || 'Para a gente saber de quem é este briefing.') + '</div><div class="card"><div class="pair">';
   B.ident.forEach(function (f) {
-    if (f.hidden) { h += '<input type="hidden" id="' + f.id + '" name="' + f.id + '" data-label="' + esc(f.label) + '">'; return; }
-    h += '<div><label class="lbl" for="' + f.id + '">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</label><input type="' + (f.type || "text") + '" id="' + f.id + '" name="' + f.id + '" data-label="' + esc(f.label) + '"' + (f.req ? ' data-req="1"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + ' autocomplete="' + (f.ac || "off") + '"></div>';
+    h += '<div><label class="lbl" for="' + f.id + '">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</label><input type="' + (f.type || "text") + '" id="' + f.id + '" name="' + f.id + '" data-label="' + esc(f.label) + '"' + (f.req ? ' data-req="1"' : '') + (f.hideIf ? ' data-hideif="1"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + ' autocomplete="' + (f.ac || "off") + '"></div>';
   });
   h += '</div><div class="err">Preencha os campos com asterisco.</div></div></section>';
 
@@ -60,7 +59,14 @@
     if (el.tagName === "TEXTAREA") grow(el);
   });
 
-  B.ident.forEach(function (fl) { var el = document.getElementById(fl.id), v = P.get(fl.id); if (el && v && !el.value) el.value = v; });
+  B.ident.forEach(function (fl) { var el = document.getElementById(fl.id), v = P.get(fl.id); if (el && v && !el.value) el.value = v; if (el && el.value && fl.hideIf) { el.removeAttribute('data-req'); el.parentNode.style.display = 'none'; } });
+  if (B.preMap && P.get("servicos")) {
+    P.get("servicos").split(",").forEach(function (cod) {
+      var lab = B.preMap[cod.trim()]; if (!lab) return;
+      var ch = document.querySelector('input[type=checkbox][value="' + lab.replace(/"/g, '\\"') + '"]');
+      if (ch && !ch.checked) { ch.checked = true; ch.dispatchEvent(new Event("change", { bubbles: true })); }
+    });
+  }
   function collect() {
     var o = {};
     Array.prototype.forEach.call(f.elements, function (el) {

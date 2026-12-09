@@ -7,21 +7,21 @@ window.BRIEFING = {
   sheetUrl: "https://script.google.com/macros/s/AKfycbwbhIcz33-iB44_8EEtwCiuezXQf4efVhpSEAecvOO73Hy0n49okaVtC6zoPHmHDv17iA/exec",
   tag: "Briefing comercial",
   heroTitle: "Vamos montar uma proposta <em>do seu tamanho.</em>",
-  heroText: "Cada empresa tem uma necessidade diferente, então a proposta da IVUS é feita sob medida. Estas respostas nos ajudam a entender o que você precisa e a chegar num valor justo.",
+  heroText: "Já conversamos sobre o que você precisa. Estas respostas completam o que a IVUS precisa saber para montar uma proposta sob medida e chegar num valor justo.",
   how: [
     ["1. Leva uns 8 minutos", "Responda o que souber. Se não sabe ou não se aplica, escreva “não sei” ou “não se aplica”."],
-    ["2. As perguntas se ajustam", "Ao escolher os serviços de interesse, aparecem só as perguntas que fazem sentido para eles."],
-    ["3. Sem compromisso", "Responder não obriga a contratar. É só para a proposta sair certeira."]
+    ["2. As perguntas se ajustam", "Os serviços que combinamos já vêm marcados. Você pode mudar, e aparecem só as perguntas de cada um."],
+    ["3. Sem compromisso", "Depois de responder, a IVUS envia a proposta pelo mesmo canal da nossa conversa. Responder não obriga a contratar."]
   ],
   warn: "Não existe resposta certa. Quanto mais detalhe, mais justa fica a proposta.",
   secSub: "Preencha o que souber.",
   ident: [
     { id: "empresa", label: "Empresa / marca", req: 1, ac: "organization" },
-    { id: "responsavel", label: "Seu nome", req: 1, ac: "name" },
-    { id: "whatsapp", label: "WhatsApp para contato", type: "tel", req: 1, ac: "tel", ph: "(31) 90000-0000" },
-    { id: "email", label: "E-mail", type: "email", ac: "email" },
-    { id: "perfil", label: "@ do Instagram ou site da empresa", ph: "@suaempresa ou www.suaempresa.com.br" }
+    { id: "responsavel", label: "Seu nome", req: 1, ac: "name", hideIf: 1 },
+    { id: "whatsapp", label: "WhatsApp para contato", type: "tel", req: 1, ac: "tel", ph: "(31) 90000-0000", hideIf: 1 },
+    { id: "email", label: "E-mail", type: "email", ac: "email", hideIf: 1 }
   ],
+  preMap: { instagram: "Estruturação do Instagram", gestao: "Gestão de conteúdo", site: "Site ou página de vendas", video: "Vídeos e reels", marca: "Identidade visual", pecas: "Materiais gráficos" },
   sections: [
     { title: "Sobre a empresa", q: [
       { n: 1, t: "Qual é o segmento da empresa e em que cidade ou região ela atua?", h: "Ex.: clínica odontológica em Belo Horizonte." },
@@ -123,14 +123,13 @@ window.BRIEFING = {
     ]},
 
     { title: "Para fechar", q: [
-      { n: 19, t: "Qual o melhor dia e horário para conversarmos sobre a proposta?", h: "Pode ser por ligação ou videochamada." },
-      { n: 20, t: "Como você conheceu a IVUS?", single: 1, chips: ["Indicação", "Instagram", "LinkedIn", "Google", "Outro"], ph: "Quem indicou ou detalhe (opcional)" },
-      { n: 21, t: "Tem mais alguma informação importante?", h: "Use este espaço para qualquer observação." }
+      { n: 19, t: "Como prefere receber a proposta e conversar sobre ela?", single: 1, chips: ["WhatsApp", "E-mail", "Videochamada ou ligação"], ph: "Melhor dia e horário, se for conversar (opcional)" },
+      { n: 20, t: "Tem mais alguma informação importante?", h: "Use este espaço para qualquer observação." }
     ]}
   ],
   sendText: "A IVUS analisa suas respostas e prepara uma proposta sob medida. Nada é cobrado nem contratado ao enviar.",
   thanksText: "Obrigada por contar sobre a sua empresa. Agora a IVUS monta a proposta com base no que você respondeu.",
-  next: ["Analisamos suas respostas.", "Montamos uma proposta sob medida para a sua demanda.", "Entramos em contato pelo WhatsApp para apresentar."],
+  next: ["Analisamos suas respostas.", "Montamos a proposta sob medida para o que conversamos.", "Enviamos a proposta pelo canal que você escolheu e ajustamos o que for preciso."],
   contacts: [["WhatsApp (31) 99340-8614", "https://wa.me/5531993408614"], ["@ivus.marketing", "https://instagram.com/ivus.marketing"]],
   footer: "IVUS Marketing · Briefing Comercial"
 };

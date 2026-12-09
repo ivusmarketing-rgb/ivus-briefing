@@ -12,22 +12,19 @@ window.BRIEFING = {
   ],
   warn: "Nunca envie senhas por aqui. Os acessos são combinados à parte, com segurança.",
   secSub: "Preencha o que souber. Se não se aplicar, escreva “não se aplica”.",
-  identSub: "Seus dados de contato a gente já tem. Só confirme a empresa.",
   ident: [
     { id: "empresa", label: "Empresa / marca", req: 1, ac: "organization" },
-    { id: "responsavel", label: "Quem está respondendo", hidden: 1 },
-    { id: "whatsapp", label: "WhatsApp para contato", hidden: 1 },
-    { id: "email", label: "E-mail", hidden: 1 }
+    { id: "responsavel", label: "Quem está respondendo", req: 1, ac: "name", hideIf: 1 },
+    { id: "whatsapp", label: "WhatsApp para contato", type: "tel", req: 1, ac: "tel", ph: "(31) 90000-0000", hideIf: 1 },
+    { id: "email", label: "E-mail", type: "email", ac: "email", hideIf: 1 }
   ],
   sections: [
     { title: "Sobre a empresa", q: [
-      { n: 1, t: "Qual é o segmento da empresa e em que cidade ou região ela atua?", h: "Só o essencial, o nome da empresa você já informou acima." },
-      { n: 2, t: "Qual é a história da empresa e o que ela faz hoje?", h: "Conte brevemente a trajetória e a atividade principal." },
-      { n: 3, t: "Quais são os produtos ou serviços oferecidos? Quais são prioridade?", h: "Liste as principais ofertas e destaque as mais importantes." },
-      { n: 4, t: "Quem é o cliente ideal e o que leva esse público até vocês?", h: "Perfil, localização, necessidades e desejos." },
-      { n: 5, t: "O que diferencia sua empresa dos concorrentes?", h: "Cite diferenciais reais, exemplos ou evidências." },
-      { n: 6, t: "Quem são seus concorrentes e quais marcas ou perfis você admira?", h: "Envie links e explique o que gosta em cada um." },
-      { n: 7, t: "Há assuntos, promessas ou termos que devemos evitar?", h: "Inclua restrições do segmento e regras internas." }
+      { n: 1, t: "Qual é a história da empresa e o que ela faz hoje?", h: "Conte brevemente a trajetória e a atividade principal." },
+      { n: 2, t: "Quais são os produtos ou serviços oferecidos? Quais são prioridade?", h: "Liste as principais ofertas e destaque as mais importantes." },
+      { n: 3, t: "Quem é o cliente ideal e o que leva esse público até vocês?", h: "Perfil, localização, necessidades e desejos." },
+      { n: 4, t: "O que diferencia sua empresa dos concorrentes?", h: "Cite diferenciais reais, exemplos ou evidências." },
+      { n: 5, t: "Há assuntos, promessas ou termos que devemos evitar?", h: "Inclua restrições do segmento e regras internas." }
     ]},
 
     { title: "Estruturação do perfil", tagn: "Instagram", mod: "instagram", sub: "Trabalho pontual de organização visual e estratégica do perfil.", q: [
@@ -36,7 +33,6 @@ window.BRIEFING = {
       { n: "I3", t: "Quais mensagens precisam ficar claras no perfil?", h: "O que um visitante deve entender em poucos segundos?" },
       { n: "I4", t: "Já existe identidade visual definida? O que deve ser preservado?", h: "Logo, cores, fontes, manual ou elementos obrigatórios." },
       { n: "I5", t: "O que gosta e o que não gosta na aparência do perfil atual?", h: "Cite exemplos específicos, se possível." },
-      { n: "I6", t: "Qual é o @ do Instagram e quais outros canais a empresa utiliza?", h: "Inclua links de site, WhatsApp e demais canais." },
       { n: "I7", t: "Quais conteúdos ou formatos já funcionaram melhor?", h: "Se não souber, indique que não possui dados." },
       { n: "I8", t: "Quais destaques, publicações ou informações precisam ser mantidos?", h: "Informe também o que está desatualizado." },
       { n: "I9", t: "Dados de acesso ao Instagram", h: "Informe o @ e o e-mail vinculado para alinharmos a concessão de acesso à IVUS. Precisamos consultar os Insights dos últimos 90 dias. Não informe senhas.", pair: [
@@ -99,12 +95,11 @@ window.BRIEFING = {
     ]},
 
     { title: "Materiais, prazos e alinhamento", q: [
-      { n: 8, t: "Quais materiais estão disponíveis?", h: "Logo, manual, fotos, vídeos, catálogo, apresentação, textos, links.", chips: ["Logo", "Manual de marca", "Fotos", "Vídeos", "Catálogo", "Textos", "Links"], ph: "Quer detalhar? (opcional)" },
-      { n: 9, t: "Qual sua disponibilidade para as reuniões online?", h: "Informe dias e horários de preferência." },
-      { n: 10, t: "Existe alguma data, campanha ou necessidade urgente?", h: "Informe restrições de prazo." },
-      { n: 11, t: "Quem aprova o material e como prefere ser avisado?", h: "Nome, função e canal de preferência." },
-      { n: 12, t: "O que considera indispensável para avaliar o projeto como bem-sucedido?", h: "Descreva expectativas realistas para a entrega." },
-      { n: 13, t: "Há alguma informação adicional que precisamos conhecer?", h: "Use este espaço para observações ou particularidades." }
+      { n: 6, t: "Quais materiais você já tem para nos enviar?", h: "Logo, manual, fotos, vídeos, catálogo, apresentação, textos, links.", chips: ["Logo", "Manual de marca", "Fotos", "Vídeos", "Catálogo", "Textos", "Links"], ph: "Quer detalhar? (opcional)" },
+      { n: 7, t: "Qual sua disponibilidade para as reuniões online?", h: "Informe dias e horários de preferência." },
+      { n: 8, t: "Quem aprova o material e como prefere ser avisado?", h: "Nome, função e canal de preferência." },
+      { n: 9, t: "O que considera indispensável para avaliar o projeto como bem-sucedido?", h: "Descreva expectativas realistas para a entrega." },
+      { n: 10, t: "Há alguma informação adicional que precisamos conhecer?", h: "Use este espaço para observações ou particularidades." }
     ]}
   ],
   sendText: "A IVUS analisa tudo antes da primeira reunião. Materiais e acessos são tratados pelo canal combinado, sem envio de senhas.",
